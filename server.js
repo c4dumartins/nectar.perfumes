@@ -22,6 +22,7 @@ app.get('/teste', async (req, res) => {
   }
 });
 
+app.use('/pedidos', require('./routes/pedidos'));
 app.use('/clientes', require('./routes/clientes'));
 app.use('/marcas', require('./routes/marcas'));
 app.use('/perfumes', require('./routes/perfumes'));

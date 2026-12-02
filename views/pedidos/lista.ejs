@@ -1,0 +1,63 @@
+<%- include('../layout-topo') %>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3">Pedidos</h1>
+  <a href="/pedidos/novo" class="btn btn-primary">Novo pedido</a>
+</div>
+
+<% if (erro) { %>
+  <div class="alert alert-danger"><%= erro %></div>
+<% } %>
+
+<form method="GET" action="/pedidos" class="row g-2 mb-4">
+  <div class="col-12 col-md-4">
+    <input type="text" name="busca" class="form-control" placeholder="Buscar por cliente"
+           value="<%= filtros.busca %>">
+  </div>
+  <div class="col-8 col-md-3">
+    <select name="status" class="form-select">
+      <option value="">Todos os status</option>
+      <% statusLista.forEach(s => { %>
+        <option value="<%= s %>" <%= filtros.status === s ? 'selected' : '' %>><%= s %></option>
+      <% }) %>
+    </select>
+  </div>
+  <div class="col-4 col-md-2 d-grid">
+    <button class="btn btn-dark">Filtrar</button>
+  </div>
+</form>
+
+<div class="table-responsive">
+  <table class="table table-striped align-middle">
+    <thead>
+      <tr><th>#</th><th>Data</th><th>Cliente</th><th>Status</th><th>Total</th><th class="text-end">Ações</th></tr>
+    </thead>
+    <tbody>
+      <% if (pedidos.length === 0) { %>
+        <tr><td colspan="6" class="text-center">Nenhum pedido encontrado.</td></tr>
+      <% } %>
+      <% pedidos.forEach(p => { %>
+        <tr>
+          <td><%= p.id %></td>
+          <td><%= new Date(p.data_pedido).toLocaleString('pt-BR') %></td>
+          <td><%= p.cliente_nome %></td>
+          <td>
+            <span class="badge <%= p.status === 'Cancelado' ? 'bg-danger' : p.status === 'Pendente' ? 'bg-warning text-dark' : 'bg-success' %>">
+              <%= p.status %>
+            </span>
+          </td>
+          <td>R$ <%= Number(p.total).toFixed(2).replace('.', ',') %></td>
+          <td class="text-end">
+            <a href="/pedidos/<%= p.id %>" class="btn btn-sm btn-outline-secondary">Ver / Editar</a>
+            <form action="/pedidos/<%= p.id %>/excluir" method="POST" class="d-inline"
+                  onsubmit="return confirm('Excluir este pedido?');">
+              <button class="btn btn-sm btn-outline-danger">Excluir</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../layout-fim') %>

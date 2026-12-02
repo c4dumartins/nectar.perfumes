@@ -1,0 +1,55 @@
+<%- include('../layout-topo') %>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3">Pedido #<%= pedido.id %></h1>
+  <a href="/pedidos" class="btn btn-secondary">Voltar</a>
+</div>
+
+<% if (erro) { %>
+  <div class="alert alert-danger"><%= erro %></div>
+<% } %>
+
+<div class="row mb-4">
+  <div class="col-md-6">
+    <p class="mb-1"><strong>Cliente:</strong> <%= pedido.cliente_nome %> (<%= pedido.cliente_email %>)</p>
+    <p class="mb-1"><strong>Data:</strong> <%= new Date(pedido.data_pedido).toLocaleString('pt-BR') %></p>
+    <p class="mb-1"><strong>Status atual:</strong> <%= pedido.status %></p>
+    <p class="mb-0"><strong>Total:</strong> R$ <%= Number(pedido.total).toFixed(2).replace('.', ',') %></p>
+  </div>
+  <div class="col-md-6 mt-3 mt-md-0">
+    <form action="/pedidos/<%= pedido.id %>/status" method="POST" class="row g-2">
+      <div class="col-8">
+        <select name="status" class="form-select">
+          <% statusLista.forEach(s => { %>
+            <option value="<%= s %>" <%= pedido.status === s ? 'selected' : '' %>><%= s %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="col-4 d-grid">
+        <button class="btn btn-dark">Atualizar</button>
+      </div>
+    </form>
+    <small class="text-muted">Ao cancelar, os perfumes voltam para o estoque.</small>
+  </div>
+</div>
+
+<div class="table-responsive">
+  <table class="table table-striped align-middle">
+    <thead>
+      <tr><th>Perfume</th><th>ml</th><th>Qtd.</th><th>Preço unit.</th><th>Subtotal</th></tr>
+    </thead>
+    <tbody>
+      <% itens.forEach(i => { %>
+        <tr>
+          <td><%= i.perfume_nome %></td>
+          <td><%= i.volume_ml %></td>
+          <td><%= i.quantidade %></td>
+          <td>R$ <%= Number(i.preco_unitario).toFixed(2).replace('.', ',') %></td>
+          <td>R$ <%= (Number(i.preco_unitario) * i.quantidade).toFixed(2).replace('.', ',') %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../layout-fim') %>

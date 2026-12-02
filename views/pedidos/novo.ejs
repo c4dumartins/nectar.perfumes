@@ -1,0 +1,68 @@
+<%- include('../layout-topo') %>
+
+    <h1 class="h3 mb-3">Novo pedido</h1>
+
+    <% if (erro) { %>
+        <div class="alert alert-danger">
+            <%= erro %>
+        </div>
+        <% } %>
+
+            <form action="/pedidos" method="POST">
+                <div class="mb-4 col-md-6">
+                    <label for="cliente_id" class="form-label">Cliente</label>
+                    <select id="cliente_id" name="cliente_id" class="form-select" required>
+                        <option value="">Selecione...</option>
+                        <% clientes.forEach(c=> { %>
+                            <option value="<%= c.id %>" <%=String(clienteId)===String(c.id) ? 'selected' : '' %>><%=
+                                    c.nome %>
+                            </option>
+                            <% }) %>
+                    </select>
+                </div>
+
+                <h2 class="h5">Perfumes (informe a quantidade)</h2>
+                <div class="table-responsive">
+                    <table class="table table-striped align-middle">
+                        <thead>
+                            <tr>
+                                <th>Perfume</th>
+                                <th>Marca</th>
+                                <th>ml</th>
+                                <th>Preço</th>
+                                <th>Estoque</th>
+                                <th style="width:110px">Qtd.</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% perfumes.forEach(p=> { %>
+                                <tr>
+                                    <td>
+                                        <%= p.nome %>
+                                    </td>
+                                    <td>
+                                        <%= p.marca_nome %>
+                                    </td>
+                                    <td>
+                                        <%= p.volume_ml %>
+                                    </td>
+                                    <td>R$ <%= Number(p.preco).toFixed(2).replace('.', ',' ) %>
+                                    </td>
+                                    <td>
+                                        <%= p.estoque %>
+                                    </td>
+                                    <td>
+                                        <input type="number" name="qtd_<%= p.id %>" class="form-control form-control-sm"
+                                            min="0" max="<%= p.estoque %>" step="1" value="<%= qtd[p.id] || 0 %>">
+                                    </td>
+                                </tr>
+                                <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+
+                <button class="btn btn-primary">Finalizar pedido</button>
+                <a href="/pedidos" class="btn btn-secondary">Cancelar</a>
+            </form>
+
+            <%- include('../layout-fim') %>
