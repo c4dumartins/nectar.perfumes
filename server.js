@@ -22,9 +22,11 @@ app.get('/teste', async (req, res) => {
   }
 });
 
+app.use('/clientes', require('./routes/clientes'));
 app.use('/marcas', require('./routes/marcas'));
 app.use('/perfumes', require('./routes/perfumes'));
 app.get('/', (req, res) => res.redirect('/perfumes'));
+
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
