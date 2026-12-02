@@ -1,0 +1,82 @@
+<%- include('../layout-topo') %>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3">Perfumes</h1>
+  <a href="/perfumes/novo" class="btn btn-primary">Novo perfume</a>
+</div>
+
+<% if (erro) { %>
+  <div class="alert alert-danger"><%= erro %></div>
+<% } %>
+
+<form method="GET" action="/perfumes" class="row g-2 mb-4">
+  <div class="col-12 col-md-3">
+    <input type="text" name="busca" class="form-control" placeholder="Buscar por nome"
+           value="<%= filtros.busca %>">
+  </div>
+  <div class="col-6 col-md-2">
+    <select name="marca" class="form-select">
+      <option value="">Todas as marcas</option>
+      <% marcas.forEach(m => { %>
+        <option value="<%= m.id %>" <%= String(filtros.marca) === String(m.id) ? 'selected' : '' %>><%= m.nome %></option>
+      <% }) %>
+    </select>
+  </div>
+  <div class="col-6 col-md-2">
+    <select name="genero" class="form-select">
+      <option value="">Todos os gêneros</option>
+      <% generos.forEach(g => { %>
+        <option value="<%= g %>" <%= filtros.genero === g ? 'selected' : '' %>><%= g %></option>
+      <% }) %>
+    </select>
+  </div>
+  <div class="col-8 col-md-3">
+    <select name="ordem" class="form-select">
+      <option value="nome" <%= filtros.ordem === 'nome' ? 'selected' : '' %>>Nome (A-Z)</option>
+      <option value="preco_asc" <%= filtros.ordem === 'preco_asc' ? 'selected' : '' %>>Menor preço</option>
+      <option value="preco_desc" <%= filtros.ordem === 'preco_desc' ? 'selected' : '' %>>Maior preço</option>
+      <option value="estoque" <%= filtros.ordem === 'estoque' ? 'selected' : '' %>>Menor estoque</option>
+    </select>
+  </div>
+  <div class="col-4 col-md-2 d-grid">
+    <button class="btn btn-dark">Filtrar</button>
+  </div>
+</form>
+
+<div class="table-responsive">
+  <table class="table table-striped align-middle">
+    <thead>
+      <tr>
+        <th>Nome</th><th>Marca</th><th>Gênero</th><th>ml</th>
+        <th>Preço</th><th>Estoque</th><th class="text-end">Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (perfumes.length === 0) { %>
+        <tr><td colspan="7" class="text-center">Nenhum perfume encontrado.</td></tr>
+      <% } %>
+      <% perfumes.forEach(p => { %>
+        <tr>
+          <td><%= p.nome %></td>
+          <td><%= p.marca_nome %></td>
+          <td><%= p.genero %></td>
+          <td><%= p.volume_ml %></td>
+          <td>R$ <%= Number(p.preco).toFixed(2).replace('.', ',') %></td>
+          <td>
+            <%= p.estoque %>
+            <% if (p.estoque <= 5) { %><span class="badge bg-warning text-dark">Baixo</span><% } %>
+          </td>
+          <td class="text-end">
+            <a href="/perfumes/<%= p.id %>/editar" class="btn btn-sm btn-outline-secondary">Editar</a>
+            <form action="/perfumes/<%= p.id %>/excluir" method="POST" class="d-inline"
+                  onsubmit="return confirm('Excluir este perfume?');">
+              <button class="btn btn-sm btn-outline-danger">Excluir</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../layout-fim') %>
