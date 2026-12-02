@@ -22,6 +22,9 @@ app.get('/teste', async (req, res) => {
   }
 });
 
+app.use('/marcas', require('./routes/marcas'));
+app.get('/', (req, res) => res.redirect('/marcas'));
+
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`Servidor rodando em http://localhost:${PORT}`);

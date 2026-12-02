@@ -1,0 +1,38 @@
+<%- include('../layout-topo') %>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3">Marcas</h1>
+  <a href="/marcas/novo" class="btn btn-primary">Nova marca</a>
+</div>
+
+<% if (erro) { %>
+  <div class="alert alert-danger"><%= erro %></div>
+<% } %>
+
+<div class="table-responsive">
+  <table class="table table-striped align-middle">
+    <thead>
+      <tr><th>#</th><th>Nome</th><th class="text-end">Ações</th></tr>
+    </thead>
+    <tbody>
+      <% if (marcas.length === 0) { %>
+        <tr><td colspan="3" class="text-center">Nenhuma marca cadastrada.</td></tr>
+      <% } %>
+      <% marcas.forEach(m => { %>
+        <tr>
+          <td><%= m.id %></td>
+          <td><%= m.nome %></td>
+          <td class="text-end">
+            <a href="/marcas/<%= m.id %>/editar" class="btn btn-sm btn-outline-secondary">Editar</a>
+            <form action="/marcas/<%= m.id %>/excluir" method="POST" class="d-inline"
+                  onsubmit="return confirm('Excluir esta marca?');">
+              <button class="btn btn-sm btn-outline-danger">Excluir</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../layout-fim') %>
